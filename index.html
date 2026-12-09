@@ -1180,6 +1180,57 @@
     .test-plan-card .prototype-action:focus-visible, .test-plan-results > summary:focus-visible, .test-plan-table-wrap:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 3px; }
     @media print { .test-plan-card { box-shadow: none; } .test-plan-card .prototype-action { display: none; } .test-plan-table { min-width: 0; } }
 
+    /* One topic per view, with the charter's original anchors as destinations. */
+    .sectioned-view { scroll-behavior: auto; scroll-padding-top: var(--section-nav-offset, 8rem); }
+    [data-section-tools][hidden], [data-section-pager][hidden], [data-section-step][hidden] { display: none !important; }
+    .section-jump { display: none; }
+    .sectioned-view .nav { min-height: 4rem; gap: 0.8rem; }
+    .sectioned-view .nav-links { gap: 0.12rem; }
+    .sectioned-view .nav-links a { padding-inline: 0.55rem; }
+    .sectioned-view .nav-links a[aria-current="page"] { color: var(--burgundy-dark); background: var(--blush-light); }
+    .sectioned-view main > .section { padding-top: clamp(1.9rem, 5vw, 3.8rem); min-height: clamp(15rem, 40vh, 24rem); }
+    .sectioned-view #top { min-height: clamp(22rem, 67svh, 35rem); }
+    .sectioned-view .charter-part { scroll-margin-top: 0; }
+    .sectioned-view main [tabindex="-1"]:focus { outline: none; }
+    .section-tools { display: flex; align-items: center; justify-content: space-between; gap: 0.7rem 1.1rem; width: min(var(--page-width), calc(100% - 2rem)); margin: 0 auto; padding: 0.4rem 0 0.65rem; border-top: 1px solid var(--line); }
+    .section-location { margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.35; }
+    .section-location strong { color: var(--burgundy-dark); }
+    .section-location [data-section-position] { white-space: nowrap; }
+    .section-quick-links { display: flex; flex-shrink: 0; gap: 0.42rem; }
+    .section-step { display: inline-flex; align-items: center; padding: 0.32rem 0.74rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.78rem; font-weight: 600; color: var(--burgundy-dark); background: var(--paper); text-decoration: none; }
+    .section-step:hover { border-color: var(--burgundy); background: var(--blush-light); }
+    .section-step.next { color: var(--paper); background: var(--burgundy); border-color: var(--burgundy); }
+    .section-step.next:hover { background: var(--burgundy-dark); }
+    .section-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin-top: clamp(1.4rem, 4vw, 2.8rem); padding-top: 1rem; border-top: 1px solid var(--line); }
+    .section-pager a { display: grid; gap: 0.03rem; align-content: start; min-width: 0; padding: 0.75rem 1.05rem; border-radius: var(--radius-small); background: var(--paper); border: 1px solid var(--line); color: var(--burgundy-dark); text-decoration: none; line-height: 1.4; }
+    .section-pager a:hover { background: var(--blush-light); border-color: var(--burgundy); }
+    .section-pager a span { font-size: 0.78rem; color: var(--muted); }
+    .section-pager a strong { font-size: 0.94rem; overflow-wrap: anywhere; }
+    .section-pager [data-section-step="next"] { grid-column: 2; text-align: right; border-color: var(--burgundy); background: var(--ivory); }
+    @media (max-width: 970px) {
+      .sectioned-view .nav { min-height: 3.5rem; padding-block: 0.55rem; flex-flow: row wrap; align-items: center; column-gap: 0.6rem; }
+      .sectioned-view .nav-links { display: none; }
+      .sectioned-view .section-jump { display: block; max-width: 100%; color: var(--burgundy-dark); }
+      .section-jump select { max-width: 100%; padding: 0.38rem 0.45rem; border-radius: 0.65rem; border: 1px solid var(--line); background: var(--paper); color: inherit; font: 600 0.82rem "Lora", Georgia, serif; }
+      .section-jump select:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 2px; }
+    }
+    @media (max-width: 440px) {
+      .sectioned-view .nav { width: calc(100% - 1.25rem); }
+      .sectioned-view .brand { font-size: 0.91rem; }
+      .section-tools { width: calc(100% - 1.25rem); gap: 0.35rem; }
+      .section-location { font-size: 0.73rem; }
+      .section-step { padding-inline: 0.54rem; }
+      .section-pager a { padding: 0.62rem 0.7rem; }
+    }
+    @media screen {
+      .sectioned-view main > [data-section-panel][hidden] { display: none !important; }
+    }
+    @media print {
+      .section-pager { display: none !important; }
+      .sectioned-view main > [data-section-panel][hidden] { display: block !important; }
+      .sectioned-view main > .hero[data-section-panel][hidden] { display: grid !important; }
+      .sectioned-view main > .section { min-height: 0; }
+    }
   </style>
 </head>
 
@@ -1190,6 +1241,7 @@
     <nav class="nav" aria-label="Team Charter sections">
       <a class="brand" href="#top">Spreadsheet Spartans</a>
       <ul class="nav-links">
+        <li><a href="#top">Home</a></li>
         <li><a href="#scope">Scope</a></li>
         <li><a href="#personas">Personas</a></li>
         <li><a href="#process-map">Process Map</a></li>
@@ -1200,6 +1252,14 @@
         <li><a href="#test-plan-template">Test Plan</a></li>
         <li><a href="#team-charter">Team Charter</a></li>
       </ul>
+      <div class="section-jump"><select id="section-jump" aria-label="Jump to section"></select></div>
+    </nav>
+    <nav class="section-tools" data-section-tools aria-label="Section navigation" hidden>
+      <p class="section-location"><strong data-section-label>Home</strong><span data-section-position></span></p>
+      <div class="section-quick-links">
+        <a class="section-step" data-section-step="previous" hidden>Previous</a>
+        <a class="section-step next" data-section-step="next" hidden>Next</a>
+      </div>
     </nav>
   </header>
 
@@ -1999,6 +2059,10 @@
         </details>
       </section>
     </section>
+    <nav class="section-pager" data-section-pager aria-label="Continue through the project" hidden>
+      <a data-section-step="previous" hidden><span>Previous</span><strong data-section-neighbor></strong></a>
+      <a data-section-step="next" hidden><span>Next</span><strong data-section-neighbor></strong></a>
+    </nav>
   </main>
 
   <footer>
@@ -2147,7 +2211,18 @@
       $('download-change-site').addEventListener('click',()=>{
         if (formDirty) { status('Save or clear your current entry before downloading the updated site.'); $('save-change-entry').focus(); return; }
         const copy=document.documentElement.cloneNode(true);
-        copy.classList.remove('log-ready');
+        copy.classList.remove('log-ready','sectioned-view');
+        copy.style.removeProperty('--section-nav-offset');
+        copy.querySelectorAll('main > [data-section-panel]').forEach(panel=>{
+          panel.removeAttribute('hidden');
+          panel.removeAttribute('data-section-panel');
+        });
+        copy.querySelectorAll('.nav-links [aria-current]').forEach(link=>link.removeAttribute('aria-current'));
+        copy.querySelectorAll('[data-section-focus]').forEach(target=>{
+          target.removeAttribute('tabindex');
+          target.removeAttribute('data-section-focus');
+        });
+        copy.querySelectorAll('[data-section-tools], [data-section-pager], [data-section-step]').forEach(item=>{item.hidden=true;});
         copy.querySelector('#change-log-data').textContent=safeJSON(rows);
         copy.querySelector('#change-log-rows').innerHTML=rowsHTML(rows);
         copy.querySelector('#change-log-status').textContent='';
@@ -2181,20 +2256,119 @@
       const collapse=document.querySelector('[data-charter-collapse]');
       if (expand) expand.addEventListener('click',()=>parts.forEach(part=>{part.open=true;}));
       if (collapse) collapse.addEventListener('click',()=>parts.forEach(part=>{part.open=false;}));
-      const revealHash=()=>{
-        let hash;try { hash=decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
-        if (!hash) return;
-        const target=document.getElementById(hash),part=target?.closest('.charter-part');
-        if (part) {
-          const details=part.querySelector('.charter-item');
-          if (details) details.open=true;
-          requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'auto'}));
-        }
-      };
-      window.addEventListener('hashchange',revealHash); revealHash();
       let printState=[];
       window.addEventListener('beforeprint',()=>{printState=parts.map(part=>part.open);parts.forEach(part=>{part.open=true;});});
       window.addEventListener('afterprint',()=>parts.forEach((part,index)=>{part.open=printState[index]??false;}));
+    })();
+  </script>
+  <script>
+    (() => {
+      const main = document.getElementById('main-content');
+      const topNav = document.querySelector('.nav-links');
+      const quick = document.querySelector('[data-section-tools]');
+      const pager = document.querySelector('[data-section-pager]');
+      const jump = document.getElementById('section-jump');
+      const header = document.querySelector('.site-header');
+      if (!main || !topNav || !quick || !pager || !jump || !header) return;
+
+      const pages = [...topNav.querySelectorAll('a[href^="#"]')].map(link => ({
+        id: link.getAttribute('href').slice(1), label: link.textContent.trim(), link,
+      })).map(page => ({ ...page, panel: document.getElementById(page.id) }));
+      if (!pages.length || pages.some(page => page.panel?.parentElement !== main)) return;
+      const pageById = new Map(pages.map((page, index) => [page.id, index]));
+      const steps = [...document.querySelectorAll('[data-section-step]')];
+      pages.forEach(({ panel }) => panel.setAttribute('data-section-panel', ''));
+      jump.replaceChildren(...pages.map(({ id, label }) => {
+        const option = document.createElement('option');
+        option.value = id;
+        option.textContent = label;
+        return option;
+      }));
+      const name = quick.querySelector('[data-section-label]');
+      const position = quick.querySelector('[data-section-position]');
+      let active = 0;
+
+      function currentTarget() {
+        let id;
+        try { id = decodeURIComponent(location.hash.slice(1)); } catch { return null; }
+        return document.getElementById(id === 'home' ? 'top' : id);
+      }
+
+      function present(target, moveFocus) {
+        const panel = target?.closest('[data-section-panel]');
+        active = pageById.get(panel?.id) ?? 0;
+        const page = pages[active];
+        pages.forEach(({ panel: item, link }, index) => {
+          item.hidden = index !== active;
+          if (index === active) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        });
+        jump.value = page.id;
+        name.textContent = page.label;
+        position.textContent = ` · ${active + 1} of ${pages.length}`;
+        steps.forEach(link => {
+          const previous = link.dataset.sectionStep === 'previous';
+          const neighbor = pages[active + (previous ? -1 : 1)];
+          link.hidden = !neighbor;
+          if (!neighbor) {
+            link.removeAttribute('href');
+            return;
+          }
+          link.setAttribute('href', '#' + neighbor.id);
+          link.setAttribute('aria-label', (previous ? 'Previous: ' : 'Next: ') + neighbor.label);
+          const label = link.querySelector('[data-section-neighbor]');
+          if (label) label.textContent = neighbor.label;
+        });
+
+        const nested = target && target !== page.panel && page.panel.contains(target) ? target : null;
+        for (let item = nested; item && item !== page.panel; item = item.parentElement) {
+          if (item.tagName === 'DETAILS') item.open = true;
+        }
+        if (!moveFocus && !nested) return;
+        requestAnimationFrame(() => {
+          if (pages[active] !== page) return;
+          if (nested) nested.scrollIntoView({ block: 'start', behavior: 'auto' });
+          else window.scrollTo({ top: 0, behavior: 'auto' });
+          if (moveFocus) focusTarget(nested || document.getElementById(page.panel.getAttribute('aria-labelledby')) || page.panel);
+        });
+      }
+
+      function focusTarget(target) {
+        if (target.tabIndex < 0 && !target.hasAttribute('tabindex')) {
+          target.setAttribute('tabindex', '-1');
+          target.setAttribute('data-section-focus', '');
+        }
+        target.focus({ preventScroll: true });
+      }
+
+      jump.addEventListener('change', () => {
+        if (pageById.has(jump.value)) location.hash = jump.value;
+      });
+      document.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const link = event.target.closest('a[href^="#"]');
+        if (!link) return;
+        const href = link.getAttribute('href');
+        if (href === '#main-content') {
+          event.preventDefault();
+          const page = pages[active];
+          const title = document.getElementById(page.panel.getAttribute('aria-labelledby')) || page.panel;
+          title.scrollIntoView({ block: 'start' });
+          focusTarget(title);
+        } else if (href === location.hash && (pageById.has(href.slice(1)) || href === '#home')) {
+          event.preventDefault();
+          present(currentTarget(), true);
+        }
+      });
+      window.addEventListener('hashchange', () => present(currentTarget(), true));
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      document.documentElement.classList.add('sectioned-view');
+      quick.hidden = pager.hidden = false;
+      const syncOffset = () => document.documentElement.style.setProperty('--section-nav-offset', (header.offsetHeight + 14) + 'px');
+      if ('ResizeObserver' in window) new ResizeObserver(syncOffset).observe(header);
+      else window.addEventListener('resize', syncOffset);
+      syncOffset();
+      present(currentTarget(), Boolean(location.hash));
     })();
   </script>
 </body>
