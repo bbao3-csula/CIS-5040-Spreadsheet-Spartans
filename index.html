@@ -419,6 +419,30 @@
       border-color: rgba(255, 255, 255, 0.48);
     }
 
+    /* Team bios */
+    .team-bio { break-inside: avoid; }
+    .team-bio-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 0.4rem 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+    .team-bio-initials {
+      display: grid;
+      flex: 0 0 2.75rem;
+      height: 2.75rem;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--blush-light);
+      color: var(--burgundy-dark);
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+    }
+    .team-bio h3 { margin: 0; }
+    .team-bio-role { margin: 0; color: var(--muted); font-size: 0.84rem; font-weight: 600; }
+
     /* Personas follow a customer's event from request through delivery. */
     .personas-intro {
       max-width: 750px;
@@ -1207,7 +1231,7 @@
     .section-pager a span { font-size: 0.78rem; color: var(--muted); }
     .section-pager a strong { font-size: 0.94rem; overflow-wrap: anywhere; }
     .section-pager [data-section-step="next"] { grid-column: 2; text-align: right; border-color: var(--burgundy); background: var(--ivory); }
-    @media (max-width: 970px) {
+    @media (max-width: 1020px) {
       .sectioned-view .nav { min-height: 3.5rem; padding-block: 0.55rem; flex-flow: row wrap; align-items: center; column-gap: 0.6rem; }
       .sectioned-view .nav-links { display: none; }
       .sectioned-view .section-jump { display: block; max-width: 100%; color: var(--burgundy-dark); }
@@ -1242,6 +1266,7 @@
       <a class="brand" href="#top">Spreadsheet Spartans</a>
       <ul class="nav-links">
         <li><a href="#top">Home</a></li>
+        <li><a href="#team-bios">Team Bios</a></li>
         <li><a href="#scope">Scope</a></li>
         <li><a href="#personas">Personas</a></li>
         <li><a href="#process-map">Process Map</a></li>
@@ -1280,6 +1305,55 @@
           <li>Team Charter</li>
           <li>September 3, 2026</li>
         </ul>
+      </div>
+    </section>
+
+    <section class="section" id="team-bios" aria-labelledby="team-bios-title">
+      <div class="section-heading">
+        <p class="eyebrow section-number">The Spreadsheet Spartans</p>
+        <h2 id="team-bios-title">Team Bios</h2>
+      </div>
+      <div class="card-grid">
+        <article class="card team-bio" aria-labelledby="bio-reymond">
+          <div class="team-bio-header">
+            <span class="team-bio-initials" aria-hidden="true">RM</span>
+            <div>
+              <h3 id="bio-reymond">Reymond Mitre</h3>
+              <p class="team-bio-role">Team Lead &amp; Client Liaison</p>
+            </div>
+          </div>
+          <p>Reymond was Vibiana’s main point of contact and led the team’s presentations and demos. He kept the project organized and assigned tasks across the team.</p>
+        </article>
+        <article class="card team-bio" aria-labelledby="bio-brian">
+          <div class="team-bio-header">
+            <span class="team-bio-initials" aria-hidden="true">BB</span>
+            <div>
+              <h3 id="bio-brian">Brian Bao</h3>
+              <p class="team-bio-role">Technical Lead</p>
+            </div>
+          </div>
+          <p>Brian led development and managed the GitHub repositories for the team site and booking prototype. He also set up and maintained the prototype’s Supabase backend and database.</p>
+        </article>
+        <article class="card team-bio" aria-labelledby="bio-annette">
+          <div class="team-bio-header">
+            <span class="team-bio-initials" aria-hidden="true">AL</span>
+            <div>
+              <h3 id="bio-annette">Annette Lopez</h3>
+              <p class="team-bio-role">Documentation Lead &amp; Financial Analysis Support</p>
+            </div>
+          </div>
+          <p>Annette took notes during client demos and turned Vibiana’s feedback, requests, and requirements into documents the team could work from. She also helped Kevin prepare and analyze the business’s financial records.</p>
+        </article>
+        <article class="card team-bio" aria-labelledby="bio-kevin">
+          <div class="team-bio-header">
+            <span class="team-bio-initials" aria-hidden="true">KD</span>
+            <div>
+              <h3 id="bio-kevin">Kevin Dong</h3>
+              <p class="team-bio-role">Lead Financial Consultant &amp; Analyst</p>
+            </div>
+          </div>
+          <p>Kevin led the financial analysis and drafted the financial statements and records for Balloons &amp; Buttery Event Planning with Annette’s help. He also helped take notes and draft project documents.</p>
+        </article>
       </div>
     </section>
 
