@@ -443,6 +443,20 @@
     .team-bio h3 { margin: 0; }
     .team-bio-role { margin: 0; color: var(--muted); font-size: 0.84rem; font-weight: 600; }
 
+    .team-bio-part h4 {
+      margin: 0 0 0.3rem;
+      color: var(--burgundy-dark);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .team-bio-part p { margin: 0; }
+    .team-bio-part + .team-bio-part {
+      margin-top: 0.95rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--line);
+    }
+
     /* Personas follow a customer's event from request through delivery. */
     .personas-intro {
       max-width: 750px;
@@ -1322,7 +1336,14 @@
               <p class="team-bio-role">Team Lead &amp; Client Liaison</p>
             </div>
           </div>
-          <p>Reymond was Vibiana’s main point of contact and led the team’s presentations and demos. He kept the project organized and assigned tasks across the team.</p>
+          <div class="team-bio-part">
+            <h4>Background</h4>
+            <p>Reymond enters and analyzes data for mental health agencies his unit funds and serves as a liaison between the unit and those agencies. He enjoys learning how things work and adapts his approach when a challenge calls for it.</p>
+          </div>
+          <div class="team-bio-part">
+            <h4>Project contribution</h4>
+            <p>Reymond was Vibiana’s main point of contact and led the team’s presentations and demos. He kept the project organized and assigned tasks across the team.</p>
+          </div>
         </article>
         <article class="card team-bio" aria-labelledby="bio-brian">
           <div class="team-bio-header">
@@ -1332,7 +1353,14 @@
               <p class="team-bio-role">Technical Lead</p>
             </div>
           </div>
-          <p>Brian led development and managed the GitHub repositories for the team site and booking prototype. He also set up and maintained the prototype’s Supabase backend and database.</p>
+          <div class="team-bio-part">
+            <h4>Background</h4>
+            <p>Brian studies Information Systems at Cal State LA, with a focus on business technology. He looks for where everyday processes get stuck and uses software to make them easier for clients and end users.</p>
+          </div>
+          <div class="team-bio-part">
+            <h4>Project contribution</h4>
+            <p>Brian led development and managed the GitHub repositories for the team site and booking prototype. He also set up and maintained the prototype’s Supabase backend and database.</p>
+          </div>
         </article>
         <article class="card team-bio" aria-labelledby="bio-annette">
           <div class="team-bio-header">
@@ -1342,7 +1370,14 @@
               <p class="team-bio-role">Documentation Lead &amp; Financial Analysis Support</p>
             </div>
           </div>
-          <p>Annette took notes during client demos and turned Vibiana’s feedback, requests, and requirements into documents the team could work from. She also helped Kevin prepare and analyze the business’s financial records.</p>
+          <div class="team-bio-part">
+            <h4>Background</h4>
+            <p>Annette has experience in tax preparation through the Volunteer Income Tax Assistance (VITA) program, financial statement analysis, and business consulting. She brings a practical approach to organizing information so others can use it.</p>
+          </div>
+          <div class="team-bio-part">
+            <h4>Project contribution</h4>
+            <p>Annette took notes during client demos and turned Vibiana’s feedback, requests, and requirements into documents the team could work from. She also helped Kevin prepare and analyze the business’s financial records.</p>
+          </div>
         </article>
         <article class="card team-bio" aria-labelledby="bio-kevin">
           <div class="team-bio-header">
@@ -1352,7 +1387,14 @@
               <p class="team-bio-role">Lead Financial Consultant &amp; Analyst</p>
             </div>
           </div>
-          <p>Kevin led the financial analysis and drafted the financial statements and records for Balloons &amp; Buttery Event Planning with Annette’s help. He also helped take notes and draft project documents.</p>
+          <div class="team-bio-part">
+            <h4>Background</h4>
+            <p>Kevin has a background in accounting and business, and his current role involves reviewing and analyzing invoices and financial statements. He takes an organized, detail-oriented approach to that work.</p>
+          </div>
+          <div class="team-bio-part">
+            <h4>Project contribution</h4>
+            <p>Kevin led the financial analysis and drafted the financial statements and records for Balloons &amp; Buttery Event Planning with Annette’s help. He also helped take notes and draft project documents.</p>
+          </div>
         </article>
       </div>
     </section>
